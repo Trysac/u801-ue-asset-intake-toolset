@@ -30,9 +30,9 @@ Python only, nothing to compile. Status: the logic and the MCP layer are tested 
 ## Install as a Python library
 
 ```sh
-pip install trysac-ue-asset-intake-toolset
+pip install "git+https://github.com/Trysac/u801-ue-asset-intake-toolset"
 # or
-uv add trysac-ue-asset-intake-toolset
+uv add "git+https://github.com/Trysac/u801-ue-asset-intake-toolset"
 ```
 
 Requires Python 3.10 or later. Standard library only at runtime.
