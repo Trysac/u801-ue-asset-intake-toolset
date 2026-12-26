@@ -12,7 +12,7 @@
 | pytest + pytest-cov | Test runner and branch coverage. |
 | hypothesis (dev, >=6.100,<7) | Allowed as a development dependency for property tests; no property tests are present in the reviewed tree. |
 | gitleaks | Secret scanning. |
-| GitHub Actions + Dependabot | Continuous integration and dependency updates. |
+| GitHub Actions | Continuous integration. |
 
 ## Discarded
 
