@@ -11,7 +11,10 @@ Agents driving Unreal Engine 5.8 through its experimental Unreal MCP server impo
 
 ## Install in Unreal Engine (the MCP toolset)
 
-1. Build the plugin: `uv run python tools/build_plugin.py` (or download the zip from a release). It
+> **Not tested inside Unreal yet.** Every test runs against a fake `unreal` module, and there is no published
+> release. Run `tests/ue_smoke.py` in the editor first, on a copy of your project.
+
+1. Build the plugin: `uv run python tools/build_plugin.py`. It
    creates `dist/AssetIntakeToolset-<version>.zip`.
 2. Unzip it into `<YourProject>/Plugins/` (you get `Plugins/AssetIntakeToolset/`).
 3. In the editor enable **Unreal MCP**, **All Toolsets** and **Asset Intake Toolset**, restart, and
