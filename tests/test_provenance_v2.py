@@ -201,6 +201,13 @@ def test_bad_format_and_too_many() -> None:
         render_provenance(many, "json")
 
 
+def test_acceptance_literal_files_exist() -> None:
+    root = Path(__file__).resolve().parents[1]
+    for name in ("provenance.csv", "provenance.json", "provenance.md"):
+        assert (root / "tests" / "golden" / name).is_file()
+    assert (root / "schemas/c1-asset-provenance.v2.schema.json").is_file()
+
+
 def test_acceptance_literals_golden_and_helpers() -> None:
     from ue_asset_intake_toolset.core import provenance as mod
 
