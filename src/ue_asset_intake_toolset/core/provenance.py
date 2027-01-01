@@ -307,7 +307,13 @@ def render_provenance(records: Iterable[tuple[str, Provenance]], fmt: str) -> st
         raw = [asset, *_core(prov), *(_extra(prov) if extended else [])]
         lines.append("| " + " | ".join(_md_cell(c) for c in raw) + " |")
     if totals:
-        lines += ["", "## Cost totals", "", "| Service | Unit | Total | Unknown amounts |", "|---|---|---|---|"]
+        lines += [
+            "",
+            "## Cost totals",
+            "",
+            "| Service | Unit | Total | Unknown amounts |",
+            "|---|---|---|---|",
+        ]
         for t in totals:
             total = "null" if t["total"] is None else t["total"]
             cells = [_md_cell(t["service"]), t["unit"], total, str(t["unknown_count"])]

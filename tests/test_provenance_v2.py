@@ -36,7 +36,9 @@ def v1() -> dict[str, Any]:
     }
 
 
-def cost(amount: Any = 1.5, unit: str = "USD", service: str = "svc", basis: str = "invoice") -> dict[str, Any]:
+def cost(
+    amount: Any = 1.5, unit: str = "USD", service: str = "svc", basis: str = "invoice"
+) -> dict[str, Any]:
     return {"amount": amount, "unit": unit, "service": service, "basis": basis}
 
 
