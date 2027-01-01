@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "c1-asset-provenance.v2",
+  "title": "asset-provenance.v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["origin", "tool", "plan", "prompt_ref", "license", "source_url", "created_at"],
+  "properties": {
+    "origin": {"type": "string", "enum": ["generated", "in_engine", "sourced"]},
+    "tool": {"type": "string", "minLength": 1, "maxLength": 120},
+    "plan": {"type": "string"},
+    "prompt_ref": {"type": "string"},
+    "license": {"type": "string"},
+    "source_url": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "asset": {"type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?!/)(?!.*\\.\\.)[^\\\\]+$"},
+    "commercial_use": {"type": "string", "enum": ["yes", "no", "unknown"]},
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "unit", "service", "basis"],
+      "properties": {
+        "amount": {"type": ["number", "null"], "minimum": 0},
+        "unit": {"type": "string", "enum": ["USD", "credits"]},
+        "service": {"type": "string", "minLength": 1},
+        "basis": {"type": "string", "enum": ["invoice", "list_price", "estimate", "unknown"]}
+      },
+      "if": {"properties": {"basis": {"const": "unknown"}}, "required": ["basis"]},
+      "then": {"properties": {"amount": {"type": "null"}}}
+    }
+  }
+}

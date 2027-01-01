@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Provenance records accept the C1 v2 optional fields (`sha256`, `asset`, `commercial_use`, `cost`) and the export sums cost per service and unit with decimal arithmetic; ships `schemas/c1-asset-provenance.v2.schema.json`.
+
+
 ## [0.2.0] - 2026-11-08
 
 ### Added
