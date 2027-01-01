@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- In-editor smoke test now starts with a Toolset Registry step (AssetIntakeToolset and its 6 functions plus the three sibling toolsets), writes path-scrubbed `evidence-*.json`, and a docs test keeps documentation in line with the saved evidence.
+
+
 ## [0.2.0] - 2026-11-08
 
 ### Added
