@@ -20,7 +20,7 @@ Not defended:
 - **Caller trust**: the library does not authenticate the caller and does not restrict who may pass `dry_run=False`.
 - **Provenance content**: provenance fields are free text up to 2000 characters. The library does not verify licenses, URLs or origins beyond the allowed `origin` values and ISO 8601 `created_at`.
 - **Race conditions**: the name-conflict check in `fix_assets` runs before the rename; another editor action between the check and the rename is not prevented.
-- **Unreal API behaviour**: the calls made through `ue` are assumptions tested only against a fake. Incorrect assumptions could mutate assets differently from what is described here.
+- **Unreal API behaviour**: the smoke run passed in Unreal Editor 5.8.4 only (`evidence/`). Another engine version could mutate assets differently from what is described here. Importing an OBJ without UVs, as the smoke run does, makes the engine importer log a non-fatal handled ensure in `InterchangeOBJTranslator.cpp`; the import still completes.
 - **Exposure of the MCP server**: access control for the Unreal MCP server is outside this package.
 
 ## Publishing

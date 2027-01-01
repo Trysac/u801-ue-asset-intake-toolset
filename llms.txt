@@ -2,6 +2,8 @@
 
 > Pure core and Unreal adapter of an Unreal MCP toolset that imports, validates and normalizes 3D assets and textures with a provenance log. Python package `trysac-ue-asset-intake-toolset`, import name `ue_asset_intake_toolset`, MIT licensed, Python >= 3.10, no runtime dependencies.
 
+Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the four toolsets of this family installed together: 9/9 smoke steps passed (`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other operating systems, and real meshes and textures from external generators (the smoke run imports a generated cube).
+
 ## Docs
 
 - [README](README.md): problem, install, usage example, public API

@@ -1,46 +1,20 @@
-# Root documentation update
+# Root documentation status
 
-The root `README.md`, `llms.txt` and `AGENTS.md` are outside the paths this change may write.
-The maintainer copies the text below into them.
+`README.md`, `llms.txt` and `AGENTS.md` carry this text since 2027-01-01.
 
-## Status line (all three files)
+## Status
 
-Not tested inside Unreal yet. The in-editor smoke test exists, but no evidence file is saved in
-`evidence/`, so no engine claim is made.
+Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the
+four toolsets of this family installed together: 9/9 smoke steps passed
+(`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other
+operating systems, and real meshes and textures from external generators (the smoke run imports a
+generated cube).
 
-## README.md: section "In-editor smoke test"
+The run finished at `2027-01-01T07:23:34Z`. The evidence file records commit `3c44170`, which belongs to the pull request branch; the squash
+merge gives `main` a different commit with the same source.
 
-Run the smoke script inside the editor with all four plugins installed in one project:
+## When to change it
 
-```
-py "<repo>/tests/ue_smoke.py"
-```
-
-The first step, `registry`, reads the Toolset Registry and fails unless `AssetIntakeToolset` is
-registered with `import_static_mesh`, `import_batch`, `validate_assets`, `fix_assets`,
-`write_provenance` and `export_provenance_log`, and unless `CaptureToolset`,
-`RenderProfilesToolset` and `PerfProbeToolset` are registered too. The other steps run even when one
-step fails. The script writes `Saved/Smoke/evidence-u801-ue-asset-intake-toolset.json` with repo,
-commit, engine, date, passed, total and steps; local paths are scrubbed. A person copies that file
-into `evidence/`.
-
-## llms.txt
-
-```
-Smoke evidence: tests/ue_smoke.py writes Saved/Smoke/evidence-*.json; copies live in evidence/.
-Engine status: Not tested inside Unreal yet.
-```
-
-## AGENTS.md (row for the folder map)
-
-| `evidence/` | JSON written by `tests/ue_smoke.py` inside the editor and copied here by a person. Never create or edit these files by hand. |
-
-Also add to Conventions: docs may only claim an engine result that a file in `evidence/` proves;
-`tests/test_docs_match_evidence.py` enforces it.
-
-## When evidence exists
-
-After a person copies an all-green evidence file into `evidence/`, replace the status line with the
-engine, the date, passed over total, and the list of what was not tested (for example other engine
-versions, packaged builds and real meshes from external generators). If any step failed, keep the
-status line and list the failed steps instead.
+After a new all-green run, copy its JSON to `evidence/`, then update the engine version, the date
+and the step count here and in the three root files. `tests/test_docs_match_evidence.py` fails when
+this file does not match the newest evidence.

@@ -10,10 +10,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Provenance records accept the C1 v2 optional fields (`sha256`, `asset`, `commercial_use`, `cost`) and the export sums cost per service and unit with decimal arithmetic; ships `schemas/c1-asset-provenance.v2.schema.json`.
-- In-editor smoke test now starts with a Toolset Registry step (AssetIntakeToolset and its 6 functions plus the three sibling toolsets), writes path-scrubbed `evidence-*.json`, and a docs test keeps documentation in line with the saved evidence.
+- In-editor smoke test now starts with a Toolset Registry step (AssetIntakeTools and its 6 functions plus the three sibling toolsets), writes path-scrubbed `evidence-*.json`, and a docs test keeps documentation in line with the saved evidence.
 
 ### Fixed
 
+- The smoke test asserts the names the engine registry reports (class names, not plugin names).
+- Docs state the smoke run of 2027-01-01 in Unreal Editor 5.8.4, with its JSON in `evidence/`.
 - Writing a provenance record blanks the optional tags of the previous one, so an old cost no longer stays in the export
 - `sha256`, `asset` and `cost.service` are validated as strictly as the C1 v2 contract; the schema copy is the original
 

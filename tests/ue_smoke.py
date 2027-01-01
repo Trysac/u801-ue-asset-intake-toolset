@@ -31,7 +31,7 @@ except ImportError:  # imported by pytest outside the editor: helpers only, no r
 FOLDER = "/Game/__Smoke_AssetIntake__"
 REPO = "u801-ue-asset-intake-toolset"
 REQUIRED_TOOLSETS: Mapping[str, tuple[str, ...]] = {
-    "AssetIntakeToolset": (
+    "AssetIntakeTools": (
         "import_static_mesh",
         "import_batch",
         "validate_assets",
@@ -39,9 +39,9 @@ REQUIRED_TOOLSETS: Mapping[str, tuple[str, ...]] = {
         "write_provenance",
         "export_provenance_log",
     ),
-    "CaptureToolset": (),
-    "RenderProfilesToolset": (),
-    "PerfProbeToolset": (),
+    "CaptureTools": (),
+    "RenderProfileTools": (),
+    "PerfProbeTools": (),
 }
 CUBE_OBJ = """o SmokeCube
 v -50 -50 0
@@ -139,7 +139,7 @@ def _index(data: Any) -> dict[str, set[str]]:
 
 
 def registry_step(unreal_mod: Any) -> dict[str, Any]:
-    """Check the Toolset Registry for the four toolsets and the 6 AssetIntakeToolset functions."""
+    """Check the Toolset Registry for the four toolsets and the 6 AssetIntakeTools functions."""
     started = time.time()
     step: dict[str, Any] = {"step": "registry"}
     try:
