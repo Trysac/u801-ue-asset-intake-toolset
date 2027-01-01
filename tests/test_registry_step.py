@@ -19,7 +19,7 @@ FUNCTIONS = [
     "write_provenance",
     "export_provenance_log",
 ]
-TOOLSETS = ["AssetIntakeToolset", "CaptureToolset", "RenderProfilesToolset", "PerfProbeToolset"]
+TOOLSETS = ["AssetIntakeTools", "CaptureTools", "RenderProfileTools", "PerfProbeTools"]
 
 
 @pytest.fixture()
@@ -42,7 +42,7 @@ def payload(
         if name == drop_toolset:
             continue
         full = f"pkg.toolsets.mod.{name}" if qualified else name
-        tools = FUNCTIONS if name == "AssetIntakeToolset" else ["do_it"]
+        tools = FUNCTIONS if name == "AssetIntakeTools" else ["do_it"]
         sets.append(
             {
                 "name": full,
@@ -76,7 +76,7 @@ def test_unqualified_names_pass(smoke: ModuleType) -> None:
 def test_removed_function_fails_naming_it(smoke: ModuleType) -> None:
     step = smoke.registry_step(fake_unreal(payload(drop_function="import_batch")))
     assert step["ok"] is False
-    assert "AssetIntakeToolset.import_batch" in step["error"]
+    assert "AssetIntakeTools.import_batch" in step["error"]
 
 
 def test_missing_toolset_fails_naming_it(smoke: ModuleType) -> None:

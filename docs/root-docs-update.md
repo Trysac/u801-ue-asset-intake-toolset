@@ -16,10 +16,10 @@ Run the smoke script inside the editor with all four plugins installed in one pr
 py "<repo>/tests/ue_smoke.py"
 ```
 
-The first step, `registry`, reads the Toolset Registry and fails unless `AssetIntakeToolset` is
+The first step, `registry`, reads the Toolset Registry and fails unless `AssetIntakeTools` is
 registered with `import_static_mesh`, `import_batch`, `validate_assets`, `fix_assets`,
-`write_provenance` and `export_provenance_log`, and unless `CaptureToolset`,
-`RenderProfilesToolset` and `PerfProbeToolset` are registered too. The other steps run even when one
+`write_provenance` and `export_provenance_log`, and unless `CaptureTools`,
+`RenderProfileTools` and `PerfProbeTools` are registered too. The other steps run even when one
 step fails. The script writes `Saved/Smoke/evidence-u801-ue-asset-intake-toolset.json` with repo,
 commit, engine, date, passed, total and steps; local paths are scrubbed. A person copies that file
 into `evidence/`.
