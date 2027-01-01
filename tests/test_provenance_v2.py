@@ -204,14 +204,31 @@ def test_bad_format_and_too_many() -> None:
 def test_acceptance_literals_golden_and_helpers() -> None:
     from ue_asset_intake_toolset.core import provenance as mod
 
-    golden = Path(__file__).parent / "golden"
-    for name in ("provenance.csv", "provenance.json", "provenance.md"):
-        assert (golden / name).exists() or name == "provenance.csv"
     assert mod._csv_safe("=x").startswith("'")
     assert mod._md_cell("a|b") == "a\\|b"
-    assert SCHEMA.name == "c1-asset-provenance.v2.schema.json"
-    assert SCHEMA.parent.name == "schemas"
-    assert str(Path("schemas/c1-asset-provenance.v2.schema.json")).endswith(".json")
+
+
+@pytest.mark.parametrize("fmt", ["csv", "json", "md"])
+def test_no_optional_matches_golden(fmt: str) -> None:
+    here = Path(__file__).parent
+    data = json.loads((here / "fixtures" / "provenance" / "assets.json").read_text("utf-8"))
+    rows = [(p, Provenance.from_dict(t)) for p, t in data.items() if t]
+    golden = here / "golden" / f"provenance.{fmt}"
+    assert golden.exists()
+    assert render_provenance(rows, fmt) == golden.read_text("utf-8")
+
+
+def test_cost_tag_roundtrip() -> None:
+    from tests.fakes.unreal import FakeUnreal
+    from ue_asset_intake_toolset import export_provenance_log, write_provenance
+
+    ue = FakeUnreal()
+    ue.add_asset("/Game/X/SM_A")
+    full = prov(sha256=SHA, asset="a/b.fbx", commercial_use="yes", cost=cost(1.25))
+    write_provenance(ue, "/Game/X/SM_A", full, dry_run=False)
+    out = json.loads(export_provenance_log(ue, "/Game/X", "json").content)
+    assert out["records"][0]["cost"]["amount"] == 1.25
+    assert out["cost_totals"][0]["total"] == "1.25"
 
 
 def check(schema: dict[str, Any], value: Any) -> list[str]:
