@@ -14,6 +14,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The smoke test asserts the names the engine registry reports (class names, not plugin names).
+- Docs state the smoke run of 2027-01-01 in Unreal Editor 5.8.4, with its JSON in `evidence/`.
 - Writing a provenance record blanks the optional tags of the previous one, so an old cost no longer stays in the export
 - `sha256`, `asset` and `cost.service` are validated as strictly as the C1 v2 contract; the schema copy is the original
 

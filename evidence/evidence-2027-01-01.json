@@ -1,0 +1,103 @@
+{
+  "repo": "u801-ue-asset-intake-toolset",
+  "commit": "3c44170c071c831e2fea45aa1ef04325ca3bd590",
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "date": "2027-01-01T07:23:34Z",
+  "passed": 9,
+  "total": 9,
+  "steps": [
+    {
+      "step": "registry",
+      "ok": true,
+      "result": {
+        "registered": [
+          "AgentSkillToolset",
+          "AssetIntakeTools",
+          "CaptureTools",
+          "FabToolset",
+          "PerfProbeTools",
+          "RenderProfileTools"
+        ],
+        "missing": []
+      },
+      "seconds": 0.004
+    },
+    {
+      "step": "api: static mesh",
+      "ok": true,
+      "result": {
+        "api": "StaticMeshEditorSubsystem"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "api: collision enum",
+      "ok": true,
+      "result": {
+        "box": "<ScriptCollisionShapeType.BOX: 0>"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "toolset module imports",
+      "ok": true,
+      "result": {
+        "module": "asset_intake_toolset_mcp"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "dry run import",
+      "ok": true,
+      "result": {
+        "summary": "dry run: would import ../../../../../..<path>",
+        "asset_path": "/Game/__Smoke_AssetIntake__/SM_SmokeCube_04",
+        "dry_run": true
+      },
+      "seconds": 0.004
+    },
+    {
+      "step": "real import",
+      "ok": true,
+      "result": {
+        "summary": "imported ../../../../../..<path> box collision)",
+        "asset_path": "/Game/__Smoke_AssetIntake__/SM_SmokeCube_04",
+        "dry_run": false
+      },
+      "seconds": 1.361
+    },
+    {
+      "step": "validate",
+      "ok": true,
+      "result": {
+        "summary": "5 assets checked, 0 violations",
+        "checked": 5,
+        "violations": []
+      },
+      "seconds": 0.016
+    },
+    {
+      "step": "fix dry run",
+      "ok": true,
+      "result": {
+        "summary": "dry run: would apply 1 fixes",
+        "applied": [
+          "toggle_nanite:/Game/__Smoke_AssetIntake__/SM_SmokeCube"
+        ],
+        "dry_run": true
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "export provenance",
+      "ok": true,
+      "result": {
+        "summary": "exported 1 records as json",
+        "content": "[\n  {\n    \"asset\": \"/Game/__Smoke_AssetIntake__/SM_SmokeCube_04\",\n    \"created_at\": \"2026-11-10T00:00:00Z\",\n    \"license\": \"MIT\",\n    \"origin\": \"in_engine\",\n    \"plan\": \"n/a\",\n    \"prompt_ref\": \"\",\n    \"source_url\": \"\",\n    \"tool\": \"ue_smoke.py\"\n  }\n]\n",
+        "count": 1,
+        "fmt": "json"
+      },
+      "seconds": 0.003
+    }
+  ]
+}

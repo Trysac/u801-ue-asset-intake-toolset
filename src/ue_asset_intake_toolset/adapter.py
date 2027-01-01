@@ -1,6 +1,7 @@
 """Thin adapter over the ``unreal`` module (passed in as ``ue``; never imported here).
 
-The Unreal API surface used here is an assumption checked only against a fake.
+The Unreal API surface used here is tested against a fake; ``tests/ue_smoke.py`` exercises it in
+Unreal Editor 5.8.4.
 """
 
 from __future__ import annotations
