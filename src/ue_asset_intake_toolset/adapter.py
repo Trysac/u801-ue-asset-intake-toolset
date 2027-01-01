@@ -5,6 +5,7 @@ The Unreal API surface used here is an assumption checked only against a fake.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -16,7 +17,7 @@ from .core.manifest import validate_manifest
 from .core.naming import safe_asset_name
 from .core.nanite import decide_nanite
 from .core.paths import normalize_game_path, normalize_source_path
-from .core.provenance import FIELDS, Provenance, render_provenance
+from .core.provenance import FIELDS, OPTIONAL_STRING_FIELDS, Provenance, render_provenance
 from .core.validation import AssetInfo, ValidationReport
 from .core.validation import validate_assets as _validate_core
 
@@ -107,8 +108,14 @@ def _require(ue: Any, path: str) -> Any:
 
 def _write_tags(ue: Any, asset_path: str, prov: Provenance) -> None:
     obj = _require(ue, asset_path)
-    for key, value in prov.to_dict().items():
-        ue.EditorAssetLibrary.set_metadata_tag(obj, TAG_PREFIX + key, value)
+    record = prov.to_dict()
+    for key, value in record.items():
+        text = json.dumps(value, sort_keys=True) if isinstance(value, dict) else value
+        ue.EditorAssetLibrary.set_metadata_tag(obj, TAG_PREFIX + key, text)
+    # A rewrite replaces the whole record: blank the optional tags an earlier one left.
+    for key in (*OPTIONAL_STRING_FIELDS, "cost"):
+        if key not in record and ue.EditorAssetLibrary.get_metadata_tag(obj, TAG_PREFIX + key):
+            ue.EditorAssetLibrary.set_metadata_tag(obj, TAG_PREFIX + key, "")
 
 
 @dataclass(frozen=True)
@@ -399,8 +406,18 @@ def export_provenance_log(ue: Any, folder: str, fmt: str = "md") -> ExportResult
         obj = ue.EditorAssetLibrary.load_asset(path)
         if obj is None:
             continue
-        tags = {f: ue.EditorAssetLibrary.get_metadata_tag(obj, TAG_PREFIX + f) for f in FIELDS}
+        lib = ue.EditorAssetLibrary
+        tags: dict[str, Any] = {f: lib.get_metadata_tag(obj, TAG_PREFIX + f) for f in FIELDS}
         if tags["origin"]:
+            for f in (*OPTIONAL_STRING_FIELDS, "cost"):
+                value = lib.get_metadata_tag(obj, TAG_PREFIX + f)
+                if value:
+                    tags[f] = value
+            if "cost" in tags:
+                try:
+                    tags["cost"] = json.loads(tags["cost"])
+                except ValueError as exc:
+                    raise IntakeError("invalid_manifest", "cost tag is not valid JSON") from exc
             records.append((path, Provenance.from_dict(tags)))
     content = render_provenance(records, fmt)
     return ExportResult(f"exported {len(records)} records as {fmt}", content, len(records), fmt)
