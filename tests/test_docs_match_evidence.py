@@ -14,24 +14,30 @@ _CLAIM = re.compile(
     r"|\b(tested|verified)\s+(successfully|green|ok)\b",
     re.IGNORECASE,
 )
-_NEGATION = re.compile(r"\b(not|never|untested|no)\b", re.IGNORECASE)
+# Only a negation right before the verb cancels a claim: "tested successfully, no issues" is a claim.
+_NEGATED = re.compile(
+    r"\b(?:not|never)\s+(?:yet\s+)?(?:been\s+)?(?:tested|verified|validated|confirmed)\b",
+    re.IGNORECASE,
+)
 
 
 def claims(text: str) -> list[str]:
     """Return the sentences that assert a successful engine test."""
     found = []
     for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
-        if _CLAIM.search(sentence) and not _NEGATION.search(sentence):
+        if _CLAIM.search(_NEGATED.sub("", sentence)):
             found.append(sentence.strip())
     return found
 
 
 def is_green(evidence: Mapping[str, Any]) -> bool:
-    """True when the evidence has steps, all ok, and passed equals total."""
+    """True when the registry step came first, every step is ok and passed equals total."""
     steps = evidence.get("steps")
     if not isinstance(steps, list) or not steps:
         return False
     if not all(isinstance(s, dict) and s.get("ok") is True for s in steps):
+        return False
+    if steps[0].get("step") != "registry":
         return False
     return evidence.get("passed") == evidence.get("total") == len(steps)
 
@@ -101,6 +107,8 @@ def test_no_evidence_with_claim_and_no_marker_fails() -> None:
 def test_negated_sentence_is_not_a_claim() -> None:
     assert claims("Not tested inside Unreal yet.") == []
     assert claims("It was verified in the editor.") != []
+    assert claims("The toolset was tested successfully, no issues found.") != []
+    assert claims("Tested in Unreal 5.8; not tested in packaged builds.") != []
 
 
 def test_green_evidence_needs_engine_date_and_gaps() -> None:
@@ -129,3 +137,6 @@ def test_is_green_edge_cases() -> None:
     assert not is_green({"steps": []})
     assert not is_green({"steps": "x"})
     assert not is_green({**GREEN, "passed": 1})
+    steps = [{"step": "validate", "ok": True}, {"step": "registry", "ok": True}]
+    assert not is_green({**GREEN, "steps": steps})
+    assert not is_green({**GREEN, "steps": [{"step": "validate", "ok": True}] * 2})

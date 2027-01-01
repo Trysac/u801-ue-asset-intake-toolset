@@ -69,19 +69,18 @@ PROVENANCE = {
     "created_at": "2026-11-10T00:00:00Z",
 }
 
-_STOP = r"[^\s<>'" + chr(34) + "]"
-_DRIVE = re.compile(r"\b[A-Za-z]:/" + _STOP + "*")
-_UNC = re.compile(r"(?<![:\w])//" + _STOP + "+")
-_POSIX_HOME = re.compile(r"/(?:Users|home)/" + _STOP + "*")
+# A path may hold spaces ("C:/Users/Ann Lee/x.py"): inside quotes it runs to the closing quote,
+# elsewhere to the last "/" on the line plus one word. Removing too much is safe, too little is not.
+_START = r"(?:\b[A-Za-z]:/|(?<![:\w/])//|/(?:Users|home)/)"
+_QUOTED = re.compile(r"(?<=[\"'])" + _START + r"[^\"'\n]*")
+_BARE = re.compile(_START + r"(?:[^/<>\"'\n]*/)*[^\s<>\"']*")
 _SHA = re.compile(r"^[0-9a-f]{40}$")
 
 
 def scrub_text(text: str) -> str:
     """Replace drive, UNC, /Users/ and /home/ paths and every backslash in ``text``."""
     text = text.replace(chr(92), "/")
-    text = _DRIVE.sub("<path>", text)
-    text = _UNC.sub("<path>", text)
-    return _POSIX_HOME.sub("<path>", text)
+    return _BARE.sub("<path>", _QUOTED.sub("<path>", text))
 
 
 def scrub(value: Any) -> Any:

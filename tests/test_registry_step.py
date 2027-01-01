@@ -155,6 +155,20 @@ def test_scrub_removes_paths(smoke: ModuleType) -> None:
     assert smoke.scrub_text("https://example.test/a") == "https://example.test/a"
 
 
+def test_scrub_removes_paths_with_spaces(smoke: ModuleType) -> None:
+    for sample in (
+        'File "C:\\Users\\Bob Lee\\my game\\x y.py", line 3',
+        "cannot open C:/Users/Bob Lee/my game/x.py",
+        "cannot open /home/bob lee/my game/x.py",
+        "cannot open \\\\server\\Bob Lee\\x.py",
+    ):
+        out = smoke.scrub_text(sample)
+        assert "<path>" in out
+        for leaked in ("Bob", "bob", "Lee", "lee", "game", "server", "x.py", "y.py"):
+            assert leaked not in out, out
+    assert smoke.scrub_text('File "C:/a b/x.py", line 3') == 'File "<path>", line 3'
+
+
 def test_scrub_recurses(smoke: ModuleType) -> None:
     out = smoke.scrub({"a": ["/home/x/y", 3, {"/Users/q/z": None}], "b": (True, "ok")})
     assert out == {"a": ["<path>", 3, {"<path>": None}], "b": [True, "ok"]}
