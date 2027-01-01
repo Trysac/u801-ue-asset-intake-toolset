@@ -108,9 +108,14 @@ def _require(ue: Any, path: str) -> Any:
 
 def _write_tags(ue: Any, asset_path: str, prov: Provenance) -> None:
     obj = _require(ue, asset_path)
-    for key, value in prov.to_dict().items():
+    record = prov.to_dict()
+    for key, value in record.items():
         text = json.dumps(value, sort_keys=True) if isinstance(value, dict) else value
         ue.EditorAssetLibrary.set_metadata_tag(obj, TAG_PREFIX + key, text)
+    # A rewrite replaces the whole record: blank the optional tags an earlier one left.
+    for key in (*OPTIONAL_STRING_FIELDS, "cost"):
+        if key not in record and ue.EditorAssetLibrary.get_metadata_tag(obj, TAG_PREFIX + key):
+            ue.EditorAssetLibrary.set_metadata_tag(obj, TAG_PREFIX + key, "")
 
 
 @dataclass(frozen=True)

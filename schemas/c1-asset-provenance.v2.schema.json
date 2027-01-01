@@ -1,32 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "c1-asset-provenance.v2",
+  "$id": "https://portafolio.local/contratos/juegos/asset-provenance.v2.schema.json",
   "title": "asset-provenance.v2",
+  "description": "Procedencia de un recurso de juego. v1 (los 7 campos de u801) se sigue leyendo; v2 agrega campos opcionales. Los créditos de dos servicios no se suman.",
   "type": "object",
-  "additionalProperties": false,
   "required": ["origin", "tool", "plan", "prompt_ref", "license", "source_url", "created_at"],
+  "additionalProperties": false,
   "properties": {
-    "origin": {"type": "string", "enum": ["generated", "in_engine", "sourced"]},
+    "origin": {"enum": ["generated", "in_engine", "sourced"]},
     "tool": {"type": "string", "minLength": 1, "maxLength": 120},
-    "plan": {"type": "string"},
-    "prompt_ref": {"type": "string"},
-    "license": {"type": "string"},
-    "source_url": {"type": "string"},
+    "plan": {"type": "string", "maxLength": 120},
+    "prompt_ref": {"type": "string", "maxLength": 200},
+    "license": {"type": "string", "maxLength": 200},
+    "source_url": {"type": "string", "maxLength": 500},
     "created_at": {"type": "string", "format": "date-time"},
-    "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
-    "asset": {"type": "string", "minLength": 1, "pattern": "^(?![A-Za-z]:)(?!/)(?!.*\\.\\.)[^\\\\]+$"},
-    "commercial_use": {"type": "string", "enum": ["yes", "no", "unknown"]},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "asset": {"type": "string", "pattern": "^(?![/\\\\])(?!.*\\.\\.)[^\\\\:]+$", "description": "Ruta relativa al proyecto, sin barra inicial, sin .. y sin unidad de Windows."},
+    "commercial_use": {"enum": ["yes", "no", "unknown"]},
     "cost": {
       "type": "object",
-      "additionalProperties": false,
       "required": ["amount", "unit", "service", "basis"],
+      "additionalProperties": false,
       "properties": {
         "amount": {"type": ["number", "null"], "minimum": 0},
-        "unit": {"type": "string", "enum": ["USD", "credits"]},
-        "service": {"type": "string", "minLength": 1},
-        "basis": {"type": "string", "enum": ["invoice", "list_price", "estimate", "unknown"]}
+        "unit": {"enum": ["USD", "credits"]},
+        "service": {"type": "string", "minLength": 1, "maxLength": 120},
+        "basis": {"enum": ["invoice", "list_price", "estimate", "unknown"]}
       },
-      "if": {"properties": {"basis": {"const": "unknown"}}, "required": ["basis"]},
+      "if": {"properties": {"basis": {"const": "unknown"}}},
       "then": {"properties": {"amount": {"type": "null"}}}
     }
   }

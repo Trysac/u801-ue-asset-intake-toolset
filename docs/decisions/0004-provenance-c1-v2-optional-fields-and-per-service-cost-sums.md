@@ -1,6 +1,6 @@
 # Provenance C1 v2 optional fields and per-service cost sums
 
-Status: accepted (generated, pending human review)
+Status: accepted
 
 ## Context
 
@@ -12,4 +12,4 @@ Extend the frozen Provenance dataclass with optional fields defaulting to None, 
 
 ## Consequences
 
-v1 inputs and exports are unchanged. With cost present, json export changes shape from a list to an object with records and cost_totals. Consumers of extended csv/md see extra columns. The maintainer can swap the schema copy for the original without code changes. Amounts are serialized as floats in records and as decimal strings in totals.
+v1 inputs and exports are unchanged. With cost present, json export changes shape from a list to an object with records and cost_totals. Consumers of extended csv/md see extra columns. The schema copy is the contract original, SHA-256 `bc2a6f0acf6c548bf921c1b38fde69f9fbb719ae6b9011c7070aed4d5ad43204`; a test pins it. Validation follows it: lowercase `sha256`, no colon in `asset`, `service` up to 120 characters. Two v1 leniencies stay so that old records are still read: an empty `tool` and a date-only `created_at`, which the schema itself rejects. Writing a record replaces the previous one, so optional tags it does not set are blanked. Amounts are serialized as floats in records and as decimal strings in totals.

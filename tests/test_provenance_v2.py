@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -102,6 +103,10 @@ def test_cost_direct_decimal_and_bad_types() -> None:
     [
         {"sha256": "abc"},
         {"sha256": "g" * 64},
+        {"sha256": "A" * 64},
+        {"asset": "a:b"},
+        {"asset": "a\nb"},
+        {"cost": cost(service="s" * 121)},
         {"sha256": 5},
         {"asset": ""},
         {"asset": "a/../b"},
@@ -236,6 +241,25 @@ def test_cost_tag_roundtrip() -> None:
     out = json.loads(export_provenance_log(ue, "/Game/X", "json").content)
     assert out["records"][0]["cost"]["amount"] == 1.25
     assert out["cost_totals"][0]["total"] == "1.25"
+
+
+def test_rewrite_without_optional_fields_drops_the_old_ones() -> None:
+    from tests.fakes.unreal import FakeUnreal
+    from ue_asset_intake_toolset import export_provenance_log, write_provenance
+
+    ue = FakeUnreal()
+    ue.add_asset("/Game/X/SM_A")
+    full = prov(sha256=SHA, asset="a/b.fbx", commercial_use="yes", cost=cost(1.25))
+    write_provenance(ue, "/Game/X/SM_A", full, dry_run=False)
+    write_provenance(ue, "/Game/X/SM_A", prov(), dry_run=False)
+    out = json.loads(export_provenance_log(ue, "/Game/X", "json").content)
+    assert out == [{"asset": "/Game/X/SM_A", **v1()}]
+
+
+def test_schema_is_the_contract_original() -> None:
+    text = SCHEMA.read_text(encoding="utf-8").replace("\r\n", "\n")
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    assert digest == "bc2a6f0acf6c548bf921c1b38fde69f9fbb719ae6b9011c7070aed4d5ad43204"
 
 
 def check(schema: dict[str, Any], value: Any) -> list[str]:

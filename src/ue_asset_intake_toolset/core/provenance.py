@@ -24,9 +24,9 @@ COST_UNITS = ("USD", "credits")
 COST_BASES = ("invoice", "list_price", "estimate", "unknown")
 MAX_FIELD_LENGTH = 2000
 MAX_TOOL_LENGTH = 120
+MAX_SERVICE_LENGTH = 120
 MAX_RECORDS = 10000
-_SHA256 = re.compile(r"[0-9a-fA-F]{64}")
-_DRIVE = re.compile(r"[A-Za-z]:")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 _COLUMNS = ("asset", *FIELDS)
 _EXTRA_COLUMNS = (
     "asset_ref",
@@ -66,9 +66,9 @@ class Cost:
         if (
             not isinstance(self.service, str)
             or not self.service
-            or len(self.service) > MAX_FIELD_LENGTH
+            or len(self.service) > MAX_SERVICE_LENGTH
         ):
-            raise _bad("cost service must be a string of 1 to 2000 chars")
+            raise _bad("cost service must be a string of 1 to 120 chars")
         if self.basis not in COST_BASES:
             raise _bad("cost basis is not allowed")
         if self.basis == "unknown" and self.amount is not None:
@@ -126,7 +126,7 @@ class Provenance:
         if self.sha256 is not None and not (
             isinstance(self.sha256, str) and _SHA256.fullmatch(self.sha256)
         ):
-            raise _bad("sha256 must be 64 hex characters")
+            raise _bad("sha256 must be 64 lowercase hex characters")
         if self.asset is not None:
             a = self.asset
             if (
@@ -136,9 +136,10 @@ class Provenance:
                 or "\\" in a
                 or ".." in a
                 or a.startswith("/")
-                or _DRIVE.match(a)
+                or ":" in a
+                or "\n" in a
             ):
-                raise _bad("asset must be a relative path without .., a drive or a backslash")
+                raise _bad("asset must be a relative path without .., a colon or a backslash")
         if self.commercial_use is not None and self.commercial_use not in COMMERCIAL_USE:
             raise _bad("commercial_use must be yes, no or unknown")
         if self.cost is not None and not isinstance(self.cost, Cost):
