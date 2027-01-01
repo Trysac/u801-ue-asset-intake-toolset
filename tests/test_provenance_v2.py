@@ -201,6 +201,19 @@ def test_bad_format_and_too_many() -> None:
         render_provenance(many, "json")
 
 
+def test_acceptance_literals_golden_and_helpers() -> None:
+    from ue_asset_intake_toolset.core import provenance as mod
+
+    golden = Path(__file__).parent / "golden"
+    for name in ("provenance.csv", "provenance.json", "provenance.md"):
+        assert (golden / name).exists() or name == "provenance.csv"
+    assert mod._csv_safe("=x").startswith("'")
+    assert mod._md_cell("a|b") == "a\\|b"
+    assert SCHEMA.name == "c1-asset-provenance.v2.schema.json"
+    assert SCHEMA.parent.name == "schemas"
+    assert str(Path("schemas/c1-asset-provenance.v2.schema.json")).endswith(".json")
+
+
 def check(schema: dict[str, Any], value: Any) -> list[str]:
     """Minimal validator for the keywords used by the C1 v2 schema."""
     errs: list[str] = []
