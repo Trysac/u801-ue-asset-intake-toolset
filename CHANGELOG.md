@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Decision record 0006: function by function comparison with the official toolsets of Unreal Engine 5.8.4. It only proposes; no function changed.
 - Provenance records accept the C1 v2 optional fields (`sha256`, `asset`, `commercial_use`, `cost`) and the export sums cost per service and unit with decimal arithmetic; ships `schemas/c1-asset-provenance.v2.schema.json`.
 - In-editor smoke test now starts with a Toolset Registry step (AssetIntakeTools and its 6 functions plus the three sibling toolsets), writes path-scrubbed `evidence-*.json`, and a docs test keeps documentation in line with the saved evidence.
 
